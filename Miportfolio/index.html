@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manuela Luca - Diseño Multimedial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#F8F4F0',
+                            cardBg: '#EFEBE6',
+                            maroon: '#4A1E24',
+                            maroonDark: '#351217',
+                            pinkAccent: '#E5C9C9',
+                            oliveAccent: '#5F6B58',
+                            taupeAccent: '#C2B6A8',
+                            roseAccent: '#D8B8B8',
+                            textMuted: '#7D6A6C'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F4F0;
+            color: #4A1E24;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-cormorant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .rotating-badge {
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .phone-mockup {
+            border: 8px solid #1a1a1a;
+            border-radius: 36px;
+            box-shadow: 0 15px 35px -10px rgba(0,0,0,0.25);
+        }
+
+
+        /* Al pasar el mouse, la card entera se agranda y se destaca por encima
+           del resto (no es zoom dentro de la imagen, es la card la que crece) */
+        .img-zoom-wrap {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            transform-origin: center;
+            position: relative;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .img-zoom-wrap:hover {
+                transform: scale(1.18);
+                z-index: 30;
+                box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);
+            }
+        }
+
+        /* Mobile nav */
+        #mobile-nav {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        #mobile-nav.open {
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-brand-pinkAccent selection:text-brand-maroon">
+
+    <!-- MAIN WRAPPER -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+
+        <!-- HEADER / NAVIGATION -->
+        <header class="relative py-6 mb-8 border-b border-brand-maroon/10">
+            <div class="flex items-center justify-between">
+                <a href="#" class="font-cormorant text-3xl font-bold tracking-tight text-brand-maroon uppercase">
+                    <span>ML</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-maroon tracking-wide">
+                    <a href="#inicio" class="hover:opacity-70 transition-opacity">Inicio</a>
+                    <a href="#sobre-mi" class="hover:opacity-70 transition-opacity">Sobre mí</a>
+                    <a href="#proyectos" class="hover:opacity-70 transition-opacity">Proyectos</a>
+                    <a href="#contacto" class="hover:opacity-70 transition-opacity">Contacto</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <a href="#" onclick="openWhatsApp(event)" class="hidden sm:inline-flex bg-brand-maroon text-white hover:bg-brand-maroonDark text-xs font-semibold uppercase tracking-widest px-6 py-3 rounded-full transition-all shadow-sm">
+                        <span>HABLEMOS</span>
+                    </a>
+                    <!-- Hamburger button (mobile only) -->
+                    <button onclick="toggleMobileNav()" id="btn-mobile-nav" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-brand-maroon/30 text-brand-maroon">
+                        <i class="fa-solid fa-bars" id="mobile-nav-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile nav dropdown -->
+            <nav id="mobile-nav" class="md:hidden flex flex-col gap-1 text-sm font-medium text-brand-maroon tracking-wide">
+                <a href="#inicio" onclick="closeMobileNav()" class="py-3 border-b border-brand-maroon/5">Inicio</a>
+                <a href="#sobre-mi" onclick="closeMobileNav()" class="py-3 border-b border-brand-maroon/5">Sobre mí</a>
+                <a href="#proyectos" onclick="closeMobileNav()" class="py-3 border-b border-brand-maroon/5">Proyectos</a>
+                <a href="#contacto" onclick="closeMobileNav()" class="py-3 border-b border-brand-maroon/5">Contacto</a>
+                <a href="#" onclick="closeMobileNav(); openWhatsApp(event)" class="mt-2 mb-3 text-center bg-brand-maroon text-white text-xs font-semibold uppercase tracking-widest px-6 py-3 rounded-full">HABLEMOS</a>
+            </nav>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="inicio" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-24">
+
+            <div class="lg:col-span-7 pr-0 lg:pr-8 space-y-6">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-maroon/70 block">
+                    BIENVENIDO
+                </span>
+
+                <div class="relative">
+                    <h1 class="font-cormorant text-6xl sm:text-7xl md:text-8xl font-medium tracking-tight text-brand-maroon leading-[0.95]">
+                        <span>Manuela</span><br>
+                        <span>Luca</span>
+                    </h1>
+
+                    <div class="absolute right-0 top-1/2 -translate-y-1/2 hidden sm:flex items-center justify-center w-28 h-28 pointer-events-none">
+                        <svg class="w-full h-full text-brand-maroon/80 rotating-badge" viewBox="0 0 100 100">
+                            <path id="circlePath" fill="none" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            <text class="text-[9.5px] uppercase tracking-widest font-semibold fill-current">
+                                <textPath href="#circlePath" xlink:href="#circlePath">
+                                    •  ESTRATEGIA            ••  DISEÑO   •• CREATIVIDAD
+                                </textPath>
+                            </text>
+                        </svg>
+                        <i class="fa-solid fa-star-of-life text-brand-maroon text-xs absolute"></i>
+                    </div>
+                </div>
+
+                <h2 class="font-cormorant text-2xl sm:text-3xl text-brand-maroon/90 italic font-normal">
+                    Diseño Multimedial
+                </h2>
+
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-maroon/60 block">
+                    Community manager • Fotografía • Páginas web
+                </span>
+
+                <p class="text-base sm:text-lg text-brand-maroon/80 font-light max-w-lg leading-relaxed">
+                    Transformo ideas en proyectos visuales a través del diseño, la fotografía y el contenido digital.
+                </p>
+
+                <div class="pt-4 flex flex-wrap items-center gap-4">
+                    <a href="https://www.instagram.com/manuelacommunity" target="_blank" rel="noopener" class="bg-brand-maroon text-white hover:bg-brand-maroonDark px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all flex items-center gap-3">
+                        <span>VER PROYECTOS</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#" onclick="openWhatsApp(event)" class="border border-brand-maroon/40 text-brand-maroon hover:bg-brand-maroon/5 px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-widest transition-all flex items-center gap-3">
+                        <span>ESCRIBIME POR WHATSAPP</span>
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="img-zoom-wrap rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-brand-cardBg">
+                    <img id="hero_img" src="foto-manu-principal.jpeg" alt="Manuela Luca" class="w-full h-full object-cover object-center">
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE MÍ -->
+        <section id="sobre-mi" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-24">
+            <div class="lg:col-span-4 flex justify-center lg:justify-start">
+                <div class="img-zoom-wrap w-48 sm:w-56 aspect-[4/5] rounded-3xl overflow-hidden shadow-lg bg-brand-cardBg">
+                    <img src="yo2.jpeg" alt="Manuela Luca" class="w-full h-full object-cover object-center">
+                </div>
+            </div>
+            <div class="lg:col-span-8 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-maroon/70 block">
+                    SOBRE MÍ
+                </span>
+                <h3 class="font-cormorant text-3xl sm:text-4xl font-medium text-brand-maroon">
+                    Mucho gusto, soy Manuela.
+                </h3>
+                <p class="text-sm sm:text-base text-brand-maroon/80 font-light leading-relaxed max-w-2xl">
+                    Estudio Diseño Multimedial en la UNLP y actualmente trabajo desarrollando contenido para distintos emprendimientos, donde combino diseño, creatividad, comunicación y estrategia.
+                </p>
+                <p class="text-sm sm:text-base text-brand-maroon/80 font-light leading-relaxed max-w-2xl">
+                    Mi trabajo va desde la planificación de redes sociales y el diseño de identidad visual hasta la fotografía y el desarrollo de páginas web, con el fin de crear proyectos que no solo sean estéticamente atractivos, sino que también comuniquen una idea, transmitan una identidad y generen resultados.
+                </p>
+                <p class="text-sm sm:text-base text-brand-maroon/80 font-light leading-relaxed max-w-2xl">
+                    Cada proyecto es una oportunidad para explorar nuevas formas de contar historias a través del diseño.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION HEADER: MIS SERVICIOS -->
+        <div class="text-center my-16">
+            <h3 class="text-xs uppercase font-bold tracking-[0.3em] text-brand-maroon/80 mb-3">
+                MIS SERVICIOS
+            </h3>
+            <div class="flex items-center justify-center gap-4 text-brand-maroon/40">
+                <div class="h-px w-16 bg-brand-maroon/20"></div>
+                <i class="fa-solid fa-star-of-life text-xs"></i>
+                <div class="h-px w-16 bg-brand-maroon/20"></div>
+            </div>
+        </div>
+
+        <!-- SERVICES STACK -->
+        <div id="proyectos" class="space-y-8 mb-24">
+
+            <!-- SERVICE 01: Redes Sociales -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-brand-cardBg/60 border border-brand-maroon/5 shadow-sm">
+                <div class="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between bg-brand-bg/50">
+                    <div>
+                        <span class="font-cormorant text-5xl font-light text-brand-pinkAccent/90 block mb-6">01</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-maroon/60 block mb-2">
+                            ESTRATEGIA • CONTENIDO • GESTIÓN
+                        </span>
+                        <h4 class="font-cormorant text-4xl sm:text-5xl font-medium text-brand-maroon mb-4">
+                            Redes Sociales
+                        </h4>
+                        <p class="text-sm text-brand-maroon/80 font-light leading-relaxed mb-8">
+                            Planificación, estrategia, contenido y diseño.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://www.instagram.com/manuelacommunity" target="_blank" rel="noopener" class="bg-brand-maroon text-white hover:bg-brand-maroonDark inline-flex items-center gap-3 px-6 py-3 rounded-full text-[11px] font-semibold uppercase tracking-widest transition-all">
+                            <span>VER PROYECTOS</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 bg-brand-pinkAccent/40 p-6 sm:p-10 flex items-center justify-center relative overflow-hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center w-full max-w-2xl">
+                        <div class="img-zoom-wrap phone-mockup bg-white overflow-hidden aspect-[9/18] sm:col-span-1 shadow-lg">
+                            <img id="s1_img1" src="thefeat.jpeg" class="w-full h-full object-cover" alt="Redes Mockup 1">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[9/16] bg-white relative">
+    <img id="s1_img2" src="gont.jpeg" class="w-full h-full object-cover" alt="Redes Mockup 2">
+</div>
+<div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[9/16] bg-white relative">
+    <img id="s1_img3" src="leti.jpeg" class="w-full h-full object-cover" alt="Redes Mockup 3">
+</div>
+<div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[9/16] bg-white relative">
+    <img id="s1_img4" src="rosedal.jpeg" class="w-full h-full object-cover" alt="Redes Mockup 4">
+</div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-6 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-maroon"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-maroon/30"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-maroon/30"></span>
+                    </div>
+                </div>
+            
+
+            <!-- SERVICE 02: Diseño -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-brand-cardBg/60 border border-brand-maroon/5 shadow-sm">
+                <div class="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between bg-brand-bg/50">
+                    <div>
+                        <span class="font-cormorant text-5xl font-light text-brand-pinkAccent/90 block mb-6">02</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-maroon/60 block mb-2">
+                            IDENTIDAD • GRÁFICO • EDITORIAL
+                        </span>
+                        <h4 class="font-cormorant text-4xl sm:text-5xl font-medium text-brand-maroon mb-4">
+                            Diseño
+                        </h4>
+                        <p class="text-sm text-brand-maroon/80 font-light leading-relaxed mb-8">
+                            Branding, piezas gráficas e identidad visual.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://www.instagram.com/manuelacommunity" target="_blank" rel="noopener" class="bg-brand-maroon text-white hover:bg-brand-maroonDark inline-flex items-center gap-3 px-6 py-3 rounded-full text-[11px] font-semibold uppercase tracking-widest transition-all">
+                            <span>VER PROYECTOS</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 bg-brand-oliveAccent p-6 sm:p-10 flex items-center justify-center relative overflow-hidden text-white">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 items-center w-full max-w-2xl">
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-lg aspect-[3/4] bg-stone-100 text-brand-maroon flex items-center justify-center text-center">
+                            <img id="s2_img1" src="reemplazo.png" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-lg aspect-[3/4] bg-stone-800">
+                            <img id="s2_img2" src="reemplazo2.png" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-lg aspect-[3/4] bg-stone-900 flex flex-col justify-between">
+                            <img id="s2_img3" src="diseño3.png" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-lg aspect-[3/4] bg-stone-200">
+                            <img id="s2_img4" src="diseño4.jpeg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-6 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                        <span class="w-2 h-2 rounded-full bg-white"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICE 03: Fotografía -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-brand-cardBg/60 border border-brand-maroon/5 shadow-sm">
+                <div class="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between bg-brand-bg/50">
+                    <div>
+                        <span class="font-cormorant text-5xl font-light text-brand-pinkAccent/90 block mb-6">03</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-maroon/60 block mb-2">
+                            LIFESTYLE • PRODUCTO • EVENTOS
+                        </span>
+                        <h4 class="font-cormorant text-4xl sm:text-5xl font-medium text-brand-maroon mb-4">
+                            Fotografía
+                        </h4>
+                        <p class="text-sm text-brand-maroon/80 font-light leading-relaxed mb-8">
+                            Productos, eventos, retratos y contenido para redes.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://www.instagram.com/manuelacommunity" target="_blank" rel="noopener" class="bg-brand-maroon text-white hover:bg-brand-maroonDark inline-flex items-center gap-3 px-6 py-3 rounded-full text-[11px] font-semibold uppercase tracking-widest transition-all">
+                            <span>VER PROYECTOS</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 bg-brand-taupeAccent/40 p-6 sm:p-10 flex items-center justify-center relative overflow-hidden">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 items-center w-full max-w-2xl">
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+                            <img id="s3_img1" src="foto1.jpeg" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+                            <img id="s3_img2" src="foto2.jpeg" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+                            <img id="s3_img3" src="foto3.jpeg" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+                            <img id="s3_img4" src="foto4.jpeg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-6 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-maroon/30"></span>
+                        <span class="w-2 h-2 rounded-full bg-brand-maroon"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-maroon/30"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICE 04: Páginas Web -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-brand-cardBg/60 border border-brand-maroon/5 shadow-sm">
+                <div class="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between bg-brand-bg/50">
+                    <div>
+                        <span class="font-cormorant text-5xl font-light text-brand-pinkAccent/90 block mb-6">04</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-maroon/60 block mb-2">
+                            DISEÑO WEB • UX/UI • DESARROLLO
+                        </span>
+                        <h4 class="font-cormorant text-4xl sm:text-5xl font-medium text-brand-maroon mb-4">
+                            Páginas Web
+                        </h4>
+                        <p class="text-sm text-brand-maroon/80 font-light leading-relaxed mb-8">
+                            Diseño UX/UI, desarrollo de sitios modernos, funcionales y responsivos.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="https://www.instagram.com/manuelacommunity" target="_blank" rel="noopener" class="bg-brand-maroon text-white hover:bg-brand-maroonDark inline-flex items-center gap-3 px-6 py-3 rounded-full text-[11px] font-semibold uppercase tracking-widest transition-all">
+                            <span>VER PROYECTOS</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 bg-brand-roseAccent/30 p-6 sm:p-10 flex items-center justify-center relative overflow-hidden">
+                    <div class="flex justify-center gap-8 sm:gap-16 items-center w-full max-w-2xl">
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-lg aspect-[3/5] w-28 sm:w-36">
+                            <img id="s4_img2" src="web1.PNG" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom-wrap rounded-2xl overflow-hidden shadow-lg aspect-[3/5] w-28 sm:w-36">
+                            <img id="s4_img3" src="web2.PNG" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="absolute bottom-3 right-6 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-maroon/30"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-maroon/30"></span>
+                        <span class="w-2 h-2 rounded-full bg-brand-maroon"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CALL TO ACTION BANNER -->
+        <section id="contacto" class="rounded-3xl bg-brand-maroon text-white p-8 sm:p-14 mb-16 relative overflow-hidden shadow-2xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+
+                <div class="lg:col-span-4 flex justify-center lg:justify-start">
+                    <div class="img-zoom-wrap w-56 sm:w-64 aspect-[3/4] rounded-t-full rounded-b-2xl overflow-hidden border-2 border-white/20 shadow-xl">
+                        <img id="cta_portrait" src="trabajo.jpeg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-6 text-center lg:text-left">
+                    <span class="text-xs uppercase font-bold tracking-[0.25em] text-white/70 block">
+                        ¿TENÉS UN PROYECTO EN MENTE?
+                    </span>
+
+                    <h3 class="font-cormorant text-4xl sm:text-6xl font-medium leading-tight">
+                        Me encantaría trabajar juntos.
+                    </h3>
+
+                    <div>
+                        <a href="#" onclick="openWhatsApp(event)" class="inline-flex items-center gap-3 bg-brand-pinkAccent text-brand-maroon hover:bg-white font-semibold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all shadow-lg transform hover:-translate-y-0.5">
+                            <span>ESCRIBIME POR WHATSAPP</span>
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute right-8 bottom-8 text-white/10 pointer-events-none hidden lg:block">
+                <i class="fa-solid fa-star-of-life text-9xl"></i>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="flex flex-col sm:flex-row items-center justify-between gap-6 py-8 border-t border-brand-maroon/10 text-xs font-light text-brand-maroon/80">
+            <a href="#" class="font-cormorant text-2xl font-bold tracking-tight text-brand-maroon uppercase">
+                <span>ML</span>
+            </a>
+
+            <div class="text-center sm:text-left">
+                © Manuela Luca.
+            </div>
+
+            <div class="flex items-center gap-6 font-medium">
+                <a href="https://instagram.com" id="link-instagram" target="_blank" class="hover:underline">Instagram</a>
+                <a href="mailto:manuelaluca4@hotmail.com" id="link-email" class="hover:underline">Email</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT: solo lo esencial (menú móvil + WhatsApp) -->
+    <script>
+        let isMobileNavOpen = false;
+
+        // ⚠️ Poné acá tu número real, con código de país, sin espacios ni "+"
+        // Ejemplo Argentina: 5491112345678
+        const WHATSAPP_PHONE = '5492216143418';
+        const WHATSAPP_MESSAGE = 'Hola Manu! Estuve viendo tu portfolio y me gustaría que me ayudes a planificar mi proyecto.';
+
+        function toggleMobileNav() {
+            isMobileNavOpen = !isMobileNavOpen;
+            const nav = document.getElementById('mobile-nav');
+            const icon = document.getElementById('mobile-nav-icon');
+            nav.classList.toggle('open', isMobileNavOpen);
+            icon.classList.toggle('fa-bars', !isMobileNavOpen);
+            icon.classList.toggle('fa-xmark', isMobileNavOpen);
+        }
+
+        function closeMobileNav() {
+            isMobileNavOpen = false;
+            document.getElementById('mobile-nav').classList.remove('open');
+            const icon = document.getElementById('mobile-nav-icon');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-xmark');
+        }
+
+        function openWhatsApp(e) {
+            e.preventDefault();
+            const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
